@@ -4,7 +4,7 @@ struct VoiceInputView: View {
     @EnvironmentObject private var voice: VoiceService
     @Environment(\.dismiss) private var dismiss
 
-    let onCommit: ([PopTask]) async -> Void
+    let onCommit: ([ClassifiedTask]) async -> Void
 
     @State private var hasPermission = false
     @State private var isProcessing = false
@@ -23,7 +23,7 @@ struct VoiceInputView: View {
             // Status label
             Text(statusText)
                 .font(.title3.weight(.semibold))
-                .foregroundStyle(voice.isListening ? .blue : .primary)
+                .foregroundStyle(.primary)
                 .animation(.easeInOut, value: voice.isListening)
                 .padding(.bottom, 16)
 
@@ -44,26 +44,20 @@ struct VoiceInputView: View {
             ZStack {
                 if voice.isListening {
                     Circle()
-                        .stroke(Color.red.opacity(0.3), lineWidth: 3)
-                        .frame(width: 100, height: 100)
+                        .stroke(Color.secondary.opacity(0.35), lineWidth: 2)
+                        .frame(width: 68, height: 68)
                         .scaleEffect(pulseScale)
-                        .opacity(2 - pulseScale)
                 }
 
                 Button(action: toggleListening) {
-                    Circle()
-                        .fill(voice.isListening ? Color.red : Color.blue)
-                        .frame(width: 80, height: 80)
-                        .overlay(
-                            Image(systemName: voice.isListening ? "stop.fill" : "mic.fill")
-                                .font(.system(size: 30, weight: .medium))
-                                .foregroundStyle(.white)
-                        )
-                        .shadow(color: (voice.isListening ? Color.red : .blue).opacity(0.35), radius: 10, y: 4)
+                    Image(systemName: voice.isListening ? "stop.fill" : "mic.fill")
+                        .font(.title2)
+                        .frame(width: 56, height: 56)
                 }
+                .buttonStyle(.borderedProminent)
                 .disabled(isProcessing)
             }
-            .frame(height: 120)
+            .frame(height: 96)
 
             if let error = voice.error {
                 Text(error)
@@ -81,13 +75,11 @@ struct VoiceInputView: View {
                 Button {
                     Task { await commitTasks() }
                 } label: {
-                    Text("Add Tasks")
-                        .font(.system(size: 17, weight: .semibold))
-                        .frame(maxWidth: .infinity, minHeight: 54)
-                        .background(Color.blue)
-                        .foregroundStyle(.white)
-                        .cornerRadius(14)
+                    Text(String(localized: "add_tasks"))
+                        .frame(maxWidth: .infinity)
                 }
+                .buttonStyle(.borderedProminent)
+                .controlSize(.large)
                 .padding(.horizontal, 24)
                 .padding(.bottom, 32)
                 .transition(.move(edge: .bottom).combined(with: .opacity))
@@ -100,13 +92,13 @@ struct VoiceInputView: View {
         .task {
             hasPermission = await voice.requestPermissions()
             if !hasPermission {
-                voice.error = "Microphone access required. Enable it in Settings > Privacy > Microphone."
+                voice.error = String(localized: "mic_permission")
             }
         }
         .onChange(of: voice.isListening) { _, listening in
             if listening {
                 withAnimation(.easeInOut(duration: 0.9).repeatForever(autoreverses: true)) {
-                    pulseScale = 1.4
+                    pulseScale = 1.12
                 }
             } else {
                 withAnimation { pulseScale = 1.0 }
@@ -120,10 +112,10 @@ struct VoiceInputView: View {
     // MARK: - Computed
 
     private var statusText: String {
-        if isProcessing    { return "Adding tasks..." }
-        if voice.isListening { return "Listening..." }
-        if !committedTranscript.isEmpty { return "Ready to add" }
-        return "Tap to speak"
+        if isProcessing { return String(localized: "adding_tasks") }
+        if voice.isListening { return String(localized: "listening") }
+        if !committedTranscript.isEmpty { return String(localized: "ready_to_add") }
+        return String(localized: "tap_to_speak")
     }
 
     private var displayTranscript: String {
@@ -138,7 +130,7 @@ struct VoiceInputView: View {
             voice.stopListening()
         } else {
             guard hasPermission else {
-                voice.error = "Please enable microphone access in Settings."
+                voice.error = String(localized: "mic_permission_short")
                 return
             }
             committedTranscript = ""
@@ -149,7 +141,8 @@ struct VoiceInputView: View {
     private func commitTasks() async {
         guard !committedTranscript.isEmpty else { return }
         isProcessing = true
-        let classified = await ClassifierService.shared.classify(transcript: committedTranscript)
+        let lang = Locale.preferredLanguages.first?.hasPrefix("ja") == true ? "ja" : "en"
+        let classified = await ClassifierService.shared.classify(transcript: committedTranscript, lang: lang)
         await onCommit(classified)
         isProcessing = false
         dismiss()
