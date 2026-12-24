@@ -57,8 +57,32 @@
 "copyright"                 = "© 2025 Allerise Pte. Ltd. All rights reserved.";
 
 /* ── Task list ── */
-"empty_title"               = "Tap the mic to add tasks";
+"empty_title"               = "No tasks. Tap the mic and speak.";
 "empty_subtitle"            = "Speak naturally — AI will sort them for you";
+"timing_today"              = "Today";
+"timing_this_week"          = "This Week";
+"timing_later"              = "Later";
+"break_down"                = "Break down";
+"add_step"                  = "Add a step";
+"subtasks_header"           = "Steps";
+"task_name"                 = "Task name";
+"step_placeholder"          = "Step";
+"split"                     = "Split";
+"split_first"              = "First part";
+"split_second"             = "Second part";
+"children_remaining"        = "Subtasks are still open";
+"delete"                    = "Delete";
+"deleted_task"              = "Deleted";
+"undo"                      = "Undo";
+
+/* ── Voice input ── */
+"add_tasks"                 = "Add Tasks";
+"adding_tasks"              = "Adding tasks…";
+"listening"                 = "Listening…";
+"ready_to_add"              = "Ready to add";
+"tap_to_speak"              = "Tap to speak";
+"mic_permission"            = "Microphone access is required. Enable it in Settings.";
+"mic_permission_short"      = "Please enable microphone access in Settings.";
 
 /* ── Auth errors ── */
 "apple_signin_error"        = "Unable to process Apple Sign In.";

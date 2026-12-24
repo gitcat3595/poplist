@@ -57,8 +57,32 @@
 "copyright"                 = "© 2025 Allerise Pte. Ltd. All rights reserved.";
 
 /* ── Task list ── */
-"empty_title"               = "マイクをタップしてタスクを追加";
+"empty_title"               = "タスクがありません。マイクをタップして話してください";
 "empty_subtitle"            = "話すだけで、AIが自動で整理します";
+"timing_today"              = "今日";
+"timing_this_week"          = "今週";
+"timing_later"              = "あとで";
+"break_down"                = "細かくする";
+"add_step"                  = "細かい手順を追加";
+"subtasks_header"           = "細かい手順";
+"task_name"                 = "タスク名";
+"step_placeholder"          = "手順";
+"split"                     = "分ける";
+"split_first"               = "前半";
+"split_second"              = "後半";
+"children_remaining"        = "子タスクが残っています";
+"delete"                    = "削除";
+"deleted_task"              = "削除しました";
+"undo"                      = "元に戻す";
+
+/* ── Voice input ── */
+"add_tasks"                 = "タスクを追加";
+"adding_tasks"              = "追加しています…";
+"listening"                 = "聞いています…";
+"ready_to_add"              = "追加できます";
+"tap_to_speak"              = "タップして話す";
+"mic_permission"            = "マイクへのアクセスが必要です。設定で許可してください。";
+"mic_permission_short"      = "設定でマイクへのアクセスを許可してください。";
 
 /* ── Auth errors ── */
 "apple_signin_error"        = "Apple サインインを処理できませんでした。";
